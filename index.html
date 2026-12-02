@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A timed typing test with live speed, accuracy, and saved scores.">
+    <title>Timed Typing Test</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Source+Sans+Pro:400,700,900" type="text/css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="masthead">
+        <p class="eyebrow">COMP 484 Project 3</p>
+        <h1>Test Your Typing Speed</h1>
+        <p>Type the passage exactly as shown and see how fast you can finish.</p>
+    </header>
+
+    <main class="main">
+        <section class="test-area" aria-labelledby="test-heading">
+            <h2 id="test-heading">Typing Test</h2>
+
+            <div id="origin-text">
+                <p>The text to test.</p>
+            </div>
+
+            <div class="progress-info">
+                <span>Progress</span>
+                <span id="progress-label">0%</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+                <div id="progress-bar"></div>
+            </div>
+
+            <label for="test-area">Your typing</label>
+            <div class="test-wrapper">
+                <textarea id="test-area" name="textarea" rows="7"
+                    placeholder="The clock starts when you start typing."
+                    autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+            </div>
+            <p id="status-message" class="status-message" aria-live="polite">Start typing when you are ready.</p>
+
+            <div class="stats" aria-label="Typing statistics">
+                <div class="stat-card">
+                    <span class="stat-label">Time</span>
+                    <span class="timer">00:00:00</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Speed</span>
+                    <span><strong id="wpm">0</strong> WPM</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Errors</span>
+                    <strong id="errors">0</strong>
+                </div>
+            </div>
+
+            <button id="reset" type="button">Start Over</button>
+        </section>
+
+        <aside class="scores" aria-labelledby="scores-heading">
+            <h2 id="scores-heading">Top 3 Fastest Times</h2>
+            <p>Your best completed tests are saved in this browser.</p>
+            <ol id="score-list">
+                <li class="empty-score">No completed tests yet.</li>
+            </ol>
+        </aside>
+    </main>
+
+    <footer>
+        <p>Tip: accuracy matters more than rushing.</p>
+    </footer>
+</body>
+
+</html>
